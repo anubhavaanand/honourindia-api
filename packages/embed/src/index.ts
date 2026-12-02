@@ -3,7 +3,7 @@
  *
  * Usage (one line on any page):
  *   <div data-honourindia></div>
- *   <script src="https://your-host/embed.js" integrity="sha384-EVcappaRO+6cs/fj/SpUHvBcRwZosZP9ALTkXX/BqRjgEg2hOOP7TFRcovMwwP1B" crossorigin="anonymous" async></script>
+ *   <script src="https://your-host/embed.js" integrity="sha384-L1sfL8alU3XyHFA/3ZWOycGUnvR0ZZ1nPr+YY3OcgaAfPNBkOvcNirglownBgizr" crossorigin="anonymous" async></script>
  *
  * Options (attributes on the container, or passed to HonourIndia.mount):
  *   data-api       — API base, defaults to <origin of embed.js>/api/v1
@@ -67,6 +67,29 @@ function defaultApi(): string {
     return new URL('api/v1', new URL('.', scriptEl.src)).toString()
   }
   return new URL('api/v1/', new URL('.', location.href)).toString()
+}
+
+/**
+ * Where portraits live, given an API base.
+ *
+ * The API returns image paths relative to the site root ("../../images/…"),
+ * and `new URL(rel, base)` resolves a relative path against the base's
+ * *directory* — so whether the configured base carries a trailing slash
+ * changes the answer. Normalising the base to end in "/api/v1" with exactly
+ * one trailing slash makes "../../" climb out of both api/ and v1/, landing on
+ * the site root for a root deploy and on the project subpath for a Pages
+ * project site.
+ */
+export function imagesBase(api: string): string {
+  try {
+    const u = new URL(api)
+    u.pathname = u.pathname.replace(/\/api\/v1\/?$/, '/api/v1/')
+    u.hash = ''
+    u.search = ''
+    return u.toString()
+  } catch {
+    return api
+  }
 }
 
 function clamp(n: number, lo: number, hi: number): number {
@@ -673,7 +696,7 @@ class BillboardWidget {
 
     let refetchNeeded = false
     if (opts.api !== undefined && opts.api !== this.api) {
-      this.api = opts.api
+      this.api = imagesBase(opts.api)
       refetchNeeded = true
     }
     if (opts.key !== undefined) {
@@ -783,12 +806,12 @@ class BillboardWidget {
     this.index = ((index % this.queue.length) + this.queue.length) % this.queue.length
     const b = this.queue[this.index]!
     if (!resumeOnly && (this.inView || !this.lazyLoad))
-      await preload(b, this.api, this.preloadTimeout)
+      await preload(b, imagesBase(this.api), this.preloadTimeout)
 
     if (this.destroyed) return
     const incoming = this.dom.layers[this.active === 0 ? 1 : 0]!
     const outgoing = this.dom.layers[this.active]!
-    fillLayer(incoming, b, this.api, this.lazyLoad)
+    fillLayer(incoming, b, imagesBase(this.api), this.lazyLoad)
     this.dom.card.href = b.link
     incoming.classList.add('is-active')
     incoming.setAttribute('aria-hidden', 'false')

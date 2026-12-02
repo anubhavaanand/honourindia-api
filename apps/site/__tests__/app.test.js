@@ -51,7 +51,7 @@ describe('site app.js', () => {
     const snippetCode = document.querySelector('#snippet code')
     expect(snippetCode.textContent).toContain('<div data-honourindia></div>')
     expect(snippetCode.textContent).toContain(
-      '<script src="http://localhost/embed.js" integrity="sha384-L1sfL8alU3XyHFA/3ZWOycGUnvR0ZZ1nPr+YY3OcgaAfPNBkOvcNirglownBgizr" crossorigin="anonymous" async></script>',
+      '<script src="http://localhost/embed.js" integrity="sha384-4ZZ+0RVlvR76vsb+95PVPvsb/WL3VB3WW/3zxabOnctwFOP9a+CZ1DnPewbXBnA1" crossorigin="anonymous" async></script>',
     )
     expect(snippetCode.innerHTML).toContain('data-honourindia')
     expect(snippetCode.innerHTML).toContain('http://localhost/embed.js')

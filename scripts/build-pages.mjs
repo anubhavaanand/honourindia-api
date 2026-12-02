@@ -11,6 +11,7 @@
  * per-request randomness or per-slug detail files (a file and a directory
  * cannot share the `api/v1/figures` path); those need the Node server.
  */
+/*! Required Notice: Copyright (c) 2026 Anubhav Anand. Licensed under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use requires a separate license from the copyright holder. */
 import { cp, mkdir, readFile, writeFile, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -133,6 +134,7 @@ for (const f of figures) {
   })
   const dataJsonSafe = dataJson.replace(/<\/script>/gi, '<\\/script>')
   const html = `<!doctype html>
+<!-- Required Notice: Copyright (c) 2026 Anubhav Anand. Licensed under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use requires a separate license from the copyright holder. -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -201,7 +203,7 @@ for (const f of figures) {
       <p>सम्मान · Honour India — a billboard network for the minds that built India.</p>
       <p class="fineprint">
         Portraits from Wikipedia/Wikimedia Commons under their respective free licenses;
-        credit shown on every billboard. Code MIT. Facts belong to everyone.
+        credit shown on every billboard. Code: PolyForm Noncommercial 1.0.0. Facts belong to everyone.
       </p>
     </div>
   </footer>

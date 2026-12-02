@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "A billboard network for the minds that built India — an embeddable widget + public API honouring Indian scientists and great minds.",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "engines": {
     "node": ">=20"

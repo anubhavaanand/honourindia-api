@@ -1,3 +1,4 @@
+/*! Required Notice: Copyright (c) 2026 Anubhav Anand. Licensed under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use requires a separate license from the copyright holder. */
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { Hono } from 'hono'
@@ -89,6 +90,8 @@ api.get('/meta', (c) =>
     living: figures.filter((f) => f.died === null).length,
     dataLicense:
       'Facts are not copyrightable; summaries compiled by contributors (see repository).',
+    codeLicense:
+      'PolyForm Noncommercial 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/) — noncommercial use only; commercial use requires a separate license.',
     imagesLicense:
       'Portraits come from Wikipedia/Wikimedia Commons; per-image credit and license are returned with each billboard and must be preserved.',
     source: 'https://en.wikipedia.org/',

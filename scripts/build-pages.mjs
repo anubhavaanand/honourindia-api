@@ -18,9 +18,15 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(ROOT, 'dist-pages')
 
-const { figures } = JSON.parse(await readFile(path.join(ROOT, 'data/figures.json'), 'utf8'))
+const { figures: allFigures } = JSON.parse(
+  await readFile(path.join(ROOT, 'data/figures.json'), 'utf8'),
+)
 const images = JSON.parse(await readFile(path.join(ROOT, 'data/images.json'), 'utf8'))
 const embedJs = await readFile(path.join(ROOT, 'packages/embed/dist/embed.js'))
+
+// Only figures with a licensed portrait are published — same rule the Node
+// server applies. figures.json keeps the full dataset as the working store.
+const figures = allFigures.filter((f) => images[f.slug])
 
 // Image URLs resolve against the API base (the same contract the Node API
 // keeps), so "../../images/…" lands on the bundle root on a Pages subpath.
@@ -219,5 +225,28 @@ function initialsFromName(name) {
       .toUpperCase() || '?'
   )
 }
+
+// Regenerate the sitemap so it only lists published figures — a stale copy
+// would advertise figure pages this build deliberately withheld.
+const SITEMAP_ORIGIN = 'https://anubhavaanand.github.io'
+const sitemapEntries = [
+  { loc: SITEMAP_ORIGIN + '/', changefreq: 'daily', priority: '1.0' },
+  ...figures.map((f) => ({
+    loc: `${SITEMAP_ORIGIN}/figures/${f.slug}.html`,
+    changefreq: 'weekly',
+    priority: '0.8',
+  })),
+]
+const sitemapXml =
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  sitemapEntries
+    .map(
+      (e) =>
+        `  <url>\n    <loc>${e.loc}</loc>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
+    )
+    .join('\n') +
+  '\n</urlset>\n'
+await writeFile(path.join(OUT, 'sitemap.xml'), sitemapXml)
 
 console.log(`dist-pages built: ${figures.length} figures, site + embed.js + images + static API.`)

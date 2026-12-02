@@ -5,6 +5,15 @@ All notable changes to the Honour India figures dataset (`data/figures.json`) ar
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-02
+
+### Changed
+
+- Publication now filters to figures that have a seeded portrait in `images.json`
+  (63 of 135 entries). The full catalogue is unchanged in `figures.json`;
+  unseeded figures are held back rather than deleted and appear once
+  `npm run seed:images` provides a portrait for them.
+
 ## [1.2.0] - 2026-11-15
 
 ### Added

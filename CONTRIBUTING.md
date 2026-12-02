@@ -150,9 +150,7 @@ You can submit new figures for inclusion in the catalogue either via:
    `died` is `null` for living figures. `quote` is either `null` or
    `{ "text": "...", "source": "..." }`.
 
-   If the Wikipedia article has no usable free portrait, add
-   `"commonsFile": "Exact Commons file name"` (without the `File:` prefix) and
-   an `imageNote` explaining that a monogram is shown.
+   The figure is not served until step 2 records a portrait for it.
 
 2. Run `npm run seed:images` to download the lead portrait and record its author
    and license in `data/images.json`. Lookups are batched and downloads run in
@@ -167,8 +165,10 @@ You can submit new figures for inclusion in the catalogue either via:
 - Only freely licensed portraits may be committed or served. The seeder records
   the Commons author and license for each image.
 - Do not add fair-use, rights-managed, or all-rights-reserved images. If no free
-  portrait exists, leave the figure without an image; the widget renders a
-  monogram.
+  portrait exists, the figure stays in `figures.json` but is **not published**:
+  `data.ts` and `build-pages.mjs` only serve figures with an entry in
+  `images.json`, so it appears once a portrait is seeded. Contributors do not
+  need to remove the entry — it is simply held back.
 - Facts are not copyrightable, but summaries should be written or paraphrased
   rather than copied. Link the Wikipedia page for readers. By contributing
   catalogue text you agree to license it under the MIT license; direct

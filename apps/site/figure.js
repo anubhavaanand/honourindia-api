@@ -22,6 +22,18 @@
     '',
   )
 
+  // Embedded data (pre-generated at build time) takes priority; otherwise the
+  // page falls back to fetching /api/v1/figures/:slug from the live server.
+  var embedded = null
+  var embeddedEl = document.getElementById('figureData')
+  if (embeddedEl) {
+    try {
+      embedded = JSON.parse(embeddedEl.textContent)
+    } catch {
+      /* ignore — fall through to the API fetch */
+    }
+  }
+
   var portrait = document.getElementById('figurePortrait')
   var monogram = document.getElementById('figureMonogram')
   var nameEl = document.getElementById('figureName')
@@ -169,6 +181,11 @@
 
   if (loadingEl) loadingEl.hidden = false
   if (detailEl) detailEl.hidden = true
+
+  if (embedded) {
+    render(embedded)
+    return
+  }
 
   fetch(new URL('figures/' + encodeURIComponent(slug), API_BASE))
     .then(function (r) {

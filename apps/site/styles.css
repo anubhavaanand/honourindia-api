@@ -82,12 +82,14 @@ a:hover { color: var(--saffron); text-decoration: underline; text-decoration-col
   font-family: var(--serif);
   font-weight: 600; font-size: 1.18rem; letter-spacing: -0.01em;
   color: var(--ink);
+  text-decoration: none;
 }
 .wordmark:hover { text-decoration: none; color: var(--ink-dim); }
 .site-head nav { display: flex; gap: 26px; }
 .site-head nav a {
   color: var(--ink-soft); font-size: 0.9rem; font-weight: 500;
   padding-bottom: 2px; border-bottom: 1px solid transparent;
+  text-decoration: none;
 }
 .site-head nav a:hover { color: var(--ink); text-decoration: none; border-bottom-color: var(--saffron); }
 
@@ -183,15 +185,32 @@ a:hover { color: var(--saffron); text-decoration: underline; text-decoration-col
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
 .btn.ghost:hover { border-color: var(--ink); text-decoration: none; }
 
-/* the portrait plate: a cream mat, ink hairline, printed caption */
+/* The mount well: the widget is bolted into the plate, not floating on it.
+   An inset field with its own hairline, so the plate reads as cut away. */
 .hero-stage {
+  position: relative;
   background: var(--plate);
   border: 1px solid var(--rule-strong);
-  box-shadow: 0 1px 0 var(--rule-strong);
-  padding: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(243, 237, 226, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  padding: 26px 26px 22px;
   /* one orchestrated entrance: the plate settles in on load */
   animation: plate-settle 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: 0.12s;
+}
+/* A struck-plate caption under the mount — identifies what is bolted here. */
+.hero-stage::after {
+  content: 'Live embed — mounted on this page';
+  display: block;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-faint);
+  text-align: center;
 }
 @keyframes plate-settle {
   from { opacity: 0; transform: translateY(10px) scale(0.994); }
@@ -202,6 +221,7 @@ a:hover { color: var(--saffron); text-decoration: underline; text-decoration-col
 }
 .hero-stage .hi,
 .hero-stage > div { display: block; }
+.hero-stage [data-honourindia] { display: flex; justify-content: center; }
 
 /* leaderboard strip */
 .strip {
@@ -508,6 +528,18 @@ pre {
     border-bottom: 1px solid #cccccc;
     padding: 10px 0;
     margin-bottom: 20px;
+  }
+
+  /* The plate inverts to white for paper, so the light-theme ink tokens must
+     come back too: --ink-faint is tuned for the dark plate and would land at
+     3.54:1 on white, below the 4.5:1 floor. */
+  :root {
+    --ink: #1c1916;
+    --ink-soft: #4a443c;
+    --ink-dim: #574f45;
+    --ink-faint: #6e675c;
+    --rule: rgba(28, 25, 22, 0.16);
+    --rule-strong: rgba(28, 25, 22, 0.32);
   }
 
   .site-head .wordmark {

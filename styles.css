@@ -1,0 +1,667 @@
+/* सम्मान · Honour India — archive plate theme
+   A printed reference index, not a product page: paper, ink, hairline rules,
+   portrait plates with printed captions.
+   Type: Fraunces (display, italic for the archive voice) + Space Grotesk (text/UI) */
+
+/* सम्मान · Honour India — archive plate theme (inverted: black plate)
+   A printed reference index, not a product page: the plate is black india ink
+   struck with light. Hairline rules, portrait plates with printed captions.
+   Type: Fraunces (display, italic for the archive voice) + Space Grotesk (text/UI) */
+:root {
+  --paper: #141210;
+  --paper-raise: #1c1815;
+  --paper-deep: #221e1a;
+  --ink: #f3ede2;
+  --ink-soft: #cfc6b8;
+  --ink-dim: #b0a697;
+  --ink-faint: #8f877d;
+  --rule: rgba(243, 237, 226, 0.14);
+  --rule-strong: rgba(243, 237, 226, 0.32);
+  --saffron: #e8913c;
+  --saffron-soft: #f0a05a;
+  --plate: #0d0b0a;
+  --green: #7aa87d;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Keyboard users can jump straight to the main content. */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.15s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgba(232, 145, 60, 0.28); color: var(--ink); }
+
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 28px; }
+
+/* Links are ink, underlined on the plate. Saffron is rationed to actions. */
+a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+a:hover { color: var(--saffron); text-decoration: underline; text-decoration-color: var(--saffron); }
+
+/* header — a masthead rule, not chrome */
+.site-head {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(20, 18, 16, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.head-row { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+.wordmark {
+  font-family: var(--serif);
+  font-weight: 600; font-size: 1.18rem; letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.wordmark:hover { text-decoration: none; color: var(--ink-dim); }
+.site-head nav { display: flex; gap: 26px; }
+.site-head nav a {
+  color: var(--ink-soft); font-size: 0.9rem; font-weight: 500;
+  padding-bottom: 2px; border-bottom: 1px solid transparent;
+  text-decoration: none;
+}
+.site-head nav a:hover { color: var(--ink); text-decoration: none; border-bottom-color: var(--saffron); }
+
+/* ---- hero: the plate itself ----
+   The widget is the artefact, so it sits in a recessed mount well — an
+   inset field with its own hairline and a shadow that reads light coming
+   from above. Not a card: no radius, no drop shadow, no gradient. */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+.kicker {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.02rem;
+  color: var(--ink-dim);
+  margin: 0 0 20px;
+  /* The archive catalogue writes its entries as a rule-delimited run. */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kicker::before {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: var(--ink-dim);
+  flex: none;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0 0 22px;
+  max-width: 12ch;
+}
+.hero h1 em { font-style: italic; font-weight: 400; }
+.lede {
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 40ch;
+  margin: 0 0 28px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+/* The recessed well: the widget is bolted into the plate, not floating on it. */
+.hero-stage {
+  position: relative;
+  padding: 26px 26px 22px;
+  background: var(--plate);
+  border: 1px solid var(--rule-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 237, 226, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+/* A struck-plate caption under the mount — identifies what is bolted here. */
+.hero-stage::after {
+  content: 'Live embed — mounted on this page';
+  display: block;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-faint);
+  text-align: center;
+}
+.hero-stage [data-honourindia] { display: flex; justify-content: center; }
+.hero-note {
+  margin: 22px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+  max-width: 44ch;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--sans); font-weight: 600; font-size: 0.92rem;
+  padding: 11px 20px; border-radius: 2px; border: 1px solid transparent;
+  cursor: pointer; text-decoration: none; transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.btn.primary { background: var(--saffron); color: var(--paper); }
+.btn.primary:hover { background: var(--ink); text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
+.btn.ghost:hover { border-color: var(--ink); text-decoration: none; }
+
+/* The mount well: the widget is bolted into the plate, not floating on it.
+   An inset field with its own hairline, so the plate reads as cut away. */
+.hero-stage {
+  position: relative;
+  background: var(--plate);
+  border: 1px solid var(--rule-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 237, 226, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  padding: 26px 26px 22px;
+  /* one orchestrated entrance: the plate settles in on load */
+  animation: plate-settle 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: 0.12s;
+}
+/* A struck-plate caption under the mount — identifies what is bolted here. */
+.hero-stage::after {
+  content: 'Live embed — mounted on this page';
+  display: block;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-faint);
+  text-align: center;
+}
+@keyframes plate-settle {
+  from { opacity: 0; transform: translateY(10px) scale(0.994); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage { animation: none; }
+}
+.hero-stage .hi,
+.hero-stage > div { display: block; }
+.hero-stage [data-honourindia] { display: flex; justify-content: center; }
+
+/* leaderboard strip */
+.strip {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---- sections: no cards, just rules and space ---- */
+.section {
+  padding-top: 68px;
+  padding-bottom: 68px;
+  border-top: 1px solid var(--rule);
+}
+.section h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+.section h2 .num { display: none; }
+.section-lede {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--ink-dim);
+  max-width: 62ch;
+  margin: 0 0 40px;
+}
+
+/* ---- embed playground ---- */
+.embed-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: start; }
+.code-col { min-width: 0; }
+.code-head {
+  display: flex; align-items: center; justify-content: space-between;
+  border: 1px solid var(--rule-strong); border-bottom: 0;
+  background: var(--paper-deep);
+  padding: 9px 14px;
+  font-family: var(--mono); font-size: 0.74rem; color: var(--ink-faint);
+}
+.copy-btn {
+  background: var(--ink); color: var(--paper); border: 0; border-radius: 2px;
+  padding: 5px 14px; font-weight: 600; font-size: 0.72rem; cursor: pointer;
+  font-family: var(--sans); letter-spacing: 0.01em;
+}
+.copy-btn:hover { background: var(--saffron); }
+pre {
+  margin: 0;
+  background: var(--paper-raise); border: 1px solid var(--rule-strong);
+  padding: 16px; overflow-x: auto;
+  font-family: var(--mono); font-size: 0.78rem; line-height: 1.7; color: var(--ink);
+}
+.playground {
+  margin-top: 26px; border-top: 1px solid var(--rule); padding-top: 20px;
+}
+.playground h3 { font-family: var(--serif); margin: 0 0 16px; font-size: 1.1rem; font-weight: 600; }
+.controls { display: flex; gap: 20px; flex-wrap: wrap; }
+.controls label {
+  display: flex; flex-direction: column; gap: 7px;
+  font-size: 0.78rem; color: var(--ink-dim); font-weight: 500;
+}
+.controls select, .controls input[type='range'], .controls input[type='text'], .controls input[type='url'] {
+  background: var(--paper); color: var(--ink); border: 1px solid var(--rule-strong);
+  border-radius: 2px; padding: 8px 10px; font-size: 0.86rem; font-family: var(--sans);
+}
+.controls select:focus, .controls input[type='range']:focus, .controls input[type='text']:focus, .controls input[type='url']:focus { outline: 2px solid var(--saffron); outline-offset: 1px; }
+.controls input[type='range'] { padding: 0; width: 150px; accent-color: var(--saffron); }
+.controls input[type='text'], .controls input[type='url'] { width: 168px; }
+.hint { color: var(--ink-faint); font-size: 0.78rem; margin: 16px 0 0; }
+
+.preview-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.preview-label {
+  font-size: 0.76rem; color: var(--ink-faint); font-weight: 500;
+}
+#previewMount { width: 100%; display: flex; justify-content: center; }
+
+/* ---- api index: a reference table, not cards ---- */
+.api-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--rule); }
+.api-card {
+  border-bottom: 1px solid var(--rule);
+  padding: 24px 28px 22px;
+}
+.api-card:nth-child(odd) { border-right: 1px solid var(--rule); }
+.api-card header code { color: var(--saffron); font-family: var(--mono); font-size: 0.82rem; font-weight: 500; }
+.api-card p { color: var(--ink-soft); font-size: 0.9rem; margin: 10px 0 0; }
+.api-card pre { border: 0; background: transparent; padding: 12px 0 0; font-size: 0.74rem; color: var(--ink-faint); }
+.fineprint { color: var(--ink-faint); font-size: 0.8rem; letter-spacing: 0.005em; }
+
+/* ---- figures: a gallery with printed captions ---- */
+.figure-filters {
+  display: flex; gap: 22px; align-items: flex-end; flex-wrap: wrap;
+  margin: 0 0 40px; padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.filter-group { display: flex; flex-direction: column; gap: 7px; }
+.filter-search { flex: 1; min-width: 220px; }
+.figure-filters input[type='search'],
+.figure-filters select {
+  background: var(--paper); color: var(--ink); border: 1px solid var(--rule-strong);
+  border-radius: 2px; padding: 9px 12px; font-size: 0.92rem; font-family: var(--sans);
+}
+.figure-filters input[type='search']:focus,
+.figure-filters select:focus { outline: 2px solid var(--saffron); outline-offset: 1px; }
+.filter-checkbox {
+  display: inline-flex; flex-direction: row; align-items: center; gap: 9px;
+  cursor: pointer; font-size: 0.88rem; color: var(--ink-soft); user-select: none;
+  padding-bottom: 9px;
+}
+.filter-checkbox input[type='checkbox'] { accent-color: var(--saffron); width: 16px; height: 16px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.figure-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 28px;
+  align-items: start;
+}
+.figure-pagination { display: flex; justify-content: center; margin: 48px 0 8px; }
+.load-more-btn { padding: 11px 26px; font-size: 0.92rem; border-radius: 2px; cursor: pointer; }
+.load-more-btn[hidden] { display: none; }
+
+.figure-card {
+  display: flex; flex-direction: column; color: var(--ink);
+  text-decoration: none;
+}
+.figure-card:hover { text-decoration: none; }
+.figure-thumb {
+  aspect-ratio: 4 / 5; background-size: cover; background-position: 50% 18%;
+  background-color: var(--paper-deep);
+  border: 1px solid var(--rule-strong);
+  filter: grayscale(0.15) contrast(1.02);
+  transition: filter .2s ease;
+  flex: none;
+  width: 100%;
+}
+.figure-card:hover .figure-thumb { filter: grayscale(0) contrast(1.05); }
+.figure-thumb--empty {
+  display: grid; place-items: center;
+  font-family: var(--serif); font-weight: 600; font-size: 2.2rem;
+  color: var(--saffron); letter-spacing: 0.02em;
+  background: var(--paper-raise);
+}
+.figure-body { padding-top: 14px; }
+.figure-field-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 10px; margin-bottom: 8px;
+  border-top: 1px solid var(--rule); padding-top: 10px;
+  overflow: hidden;
+}
+.figure-field {
+  font-size: 0.76rem; color: var(--ink-soft); font-weight: 500;
+  letter-spacing: 0.02em; margin: 0;
+  min-width: 0; flex: 1 1 auto;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.figure-name {
+  font-family: var(--serif); font-weight: 500; font-size: 1.18rem;
+  margin: 0 0 4px; letter-spacing: -0.005em; line-height: 1.2;
+}
+.figure-card:hover .figure-name { color: var(--saffron); text-decoration-color: var(--saffron); }
+.figure-years { color: var(--ink-faint); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.figure-era-badge {
+  font-size: 0.72rem; color: var(--ink-faint); font-style: italic;
+  font-family: var(--serif); flex-shrink: 0;
+}
+.figure-empty {
+  grid-column: 1 / -1; margin: 0; padding: 40px 20px;
+  border: 1px dashed var(--rule-strong); color: var(--ink-dim); text-align: center;
+}
+
+/* ---- mission ---- */
+.mission .mission-copy { max-width: 46em; }
+.mission .mission-copy p { font-size: 1.12rem; color: var(--ink-soft); line-height: 1.7; }
+.mission .sig { font-family: var(--serif); color: var(--saffron); font-style: italic; }
+
+/* ---- footer ---- */
+.site-foot { border-top: 1px solid var(--rule-strong); margin-top: 20px; }
+.foot-row { padding: 32px 0 40px; }
+.foot-row p { margin: 0 0 8px; }
+.foot-row .fineprint { margin: 0; }
+
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 52px; padding-bottom: 52px; }
+  .hero h1 { max-width: none; }
+  .embed-grid, .api-cards { grid-template-columns: 1fr; }
+  .api-card:nth-child(odd) { border-right: 0; }
+  .figure-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 20px; }
+  .head-row { height: auto; flex-wrap: wrap; gap: 6px 0; padding: 12px 0; }
+  .site-head nav { gap: 18px; width: 100%; }
+  .site-head nav a { font-size: 0.84rem; white-space: nowrap; }
+  .figure-grid { grid-template-columns: 1fr; gap: 30px; }
+}
+
+/* figure detail page */
+.figure-detail {
+  display: grid; grid-template-columns: 1fr; gap: 32px;
+  margin-top: 8px; align-items: start;
+}
+.figure-loading {
+  padding: 80px 0; margin-top: 8px; text-align: center;
+  color: var(--ink-dim); font-family: var(--serif); font-size: 1.2rem;
+}
+.figure-media { position: relative; }
+.figure-portrait {
+  width: 100%; max-width: 460px; display: block;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-deep);
+  filter: grayscale(0.1);
+}
+.figure-monogram {
+  width: 220px; height: 220px; display: grid; place-items: center;
+  background: var(--paper-raise); border: 1px solid var(--rule-strong);
+  font-family: var(--serif); font-weight: 600; font-size: 3rem;
+  color: var(--saffron); letter-spacing: 0.02em;
+}
+/* The [hidden] attribute must win over display:grid so the monogram hides when
+   a portrait is shown (and vice versa). */
+.figure-monogram[hidden],
+.figure-portrait[hidden] { display: none !important; }
+.figure-name {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05;
+  letter-spacing: -0.02em; margin: 0 0 14px;
+}
+.figure-meta {
+  display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+  margin-bottom: 18px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.figure-meta .figure-years { color: var(--ink-soft); }
+.figure-meta .figure-field {
+  font-size: 0.78rem; color: var(--saffron); font-weight: 600;
+}
+.figure-meta .figure-era-badge {
+  font-size: 0.78rem; color: var(--ink-faint); font-style: italic;
+}
+.figure-tagline {
+  font-family: var(--serif); font-weight: 500; font-size: 1.28rem;
+  color: var(--ink); margin: 0 0 20px; line-height: 1.4;
+}
+.figure-summary {
+  font-size: 1.08rem; color: var(--ink-soft);
+  margin: 0 0 24px; max-width: 44em; line-height: 1.72;
+}
+.figure-quote {
+  border-left: 2px solid var(--saffron);
+  margin: 0 0 24px; padding: 0 0 0 20px;
+  font-family: var(--serif); font-style: italic; color: var(--ink-soft);
+}
+.figure-quote p { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.5; }
+.figure-quote cite { color: var(--ink-faint); font-size: 0.82rem; font-style: normal; }
+.figure-still-used { color: var(--green); font-weight: 600; margin: 0 0 20px; font-size: 0.96rem; }
+.figure-credit { color: var(--ink-faint); font-size: 0.8rem; margin: 0; letter-spacing: 0.005em; }
+.figure-not-found {
+  color: var(--ink-dim); font-family: var(--serif);
+  font-size: 1.3rem; padding: 48px 0; text-align: center;
+}
+.back-link {
+  color: var(--ink-dim); font-size: 0.84rem; letter-spacing: 0.01em;
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+}
+.back-link:hover { color: var(--ink); text-decoration: none; }
+
+@media (min-width: 760px) {
+  .figure-detail { grid-template-columns: 0.9fr 1.2fr; gap: 48px; }
+}
+
+/* Print stylesheet (issue #24) */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .skip-link,
+  .site-head nav,
+  .hero-actions,
+  .playground,
+  .copy-btn,
+  .figure-filters,
+  .figure-pagination,
+  .figure-actions .btn,
+  .back-link,
+  .figure-loading,
+  .figure-not-found {
+    display: none !important;
+  }
+
+  .site-head {
+    border-bottom: 1px solid #cccccc;
+    padding: 10px 0;
+    margin-bottom: 20px;
+  }
+
+  /* The plate inverts to white for paper, so the light-theme ink tokens must
+     come back too: --ink-faint is tuned for the dark plate and would land at
+     3.54:1 on white, below the 4.5:1 floor. */
+  :root {
+    --ink: #1c1916;
+    --ink-soft: #4a443c;
+    --ink-dim: #574f45;
+    --ink-faint: #6e675c;
+    --rule: rgba(28, 25, 22, 0.16);
+    --rule-strong: rgba(28, 25, 22, 0.32);
+  }
+
+  .site-head .wordmark {
+    color: #111111 !important;
+    font-size: 1.2rem;
+  }
+
+  .wrap {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .figure-detail {
+    display: block !important;
+    margin-top: 0 !important;
+    page-break-inside: auto;
+  }
+
+  .figure-media {
+    float: left;
+    width: 200px;
+    margin: 0 24px 20px 0;
+    page-break-inside: avoid;
+  }
+
+  .figure-portrait {
+    width: 200px;
+    height: auto;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    box-shadow: none !important;
+  }
+
+  .figure-monogram {
+    width: 200px;
+    height: 200px;
+    border: 1px solid #cccccc;
+    color: #333333;
+    background: #f5f5f5;
+  }
+
+  .figure-copy {
+    color: #111111 !important;
+  }
+
+  .figure-name {
+    color: #111111 !important;
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+
+  .figure-meta {
+    color: #555555 !important;
+    margin-bottom: 12px;
+  }
+
+  .figure-era-badge {
+    border: 1px solid #777777 !important;
+    color: #222222 !important;
+    background: transparent !important;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+  }
+
+  .figure-tagline {
+    color: #333333 !important;
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+  }
+
+  .figure-summary {
+    color: #222222 !important;
+    margin-bottom: 16px;
+  }
+
+  .figure-quote {
+    border-left: 3px solid #666666 !important;
+    background: #f8f8f8 !important;
+    color: #222222 !important;
+    padding: 8px 14px !important;
+    margin: 16px 0 !important;
+    page-break-inside: avoid;
+  }
+
+  .figure-quote p {
+    font-size: 1rem;
+    color: #222222 !important;
+  }
+
+  .figure-quote cite {
+    color: #555555 !important;
+  }
+
+  .figure-still-used {
+    color: #1b5e20 !important;
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+
+  .figure-credit {
+    color: #666666 !important;
+    font-size: 0.75rem;
+    margin-top: 10px;
+    clear: both;
+  }
+
+  .site-foot {
+    border-top: 1px solid #cccccc;
+    margin-top: 30px;
+    padding-top: 15px;
+    color: #666666;
+    font-size: 0.75rem;
+    page-break-inside: avoid;
+  }
+
+  .foot-row {
+    padding: 0 !important;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,23 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm run build:pages
+      - run: npm run deploy:pages
+        env:
+          GIT_AUTHOR_NAME: Claude Code
+          GIT_AUTHOR_EMAIL: noreply@anthropic.com
+          GIT_COMMITTER_NAME: Claude Code
+          GIT_COMMITTER_EMAIL: noreply@anthropic.com

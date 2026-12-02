@@ -8,6 +8,7 @@ import {
   DEFAULT_PRELOAD_TIMEOUT,
   mountAll,
   setupObserver,
+  imagesBase,
 } from '../index'
 
 const billboards = [
@@ -783,5 +784,39 @@ describe('widget (packages/embed)', () => {
     expect(style).toContain('.hi:focus-visible')
 
     handle.destroy()
+  })
+})
+
+describe('imagesBase (portrait URL resolution under a subpath deploy)', () => {
+  it('resolves ../../images/… against the site root, not the origin', () => {
+    // GitHub Pages project sites serve the app under /repo/, so an absolute
+    // /images/… path from the API would hit host.github.io/images (404).
+    const bases = [
+      'https://host.github.io/honourindia-api/api/v1/',
+      'https://host.github.io/honourindia-api/api/v1',
+    ]
+    for (const api of bases) {
+      const url = new URL('../../images/cv-raman.jpg', imagesBase(api)).toString()
+      expect(url).toBe('https://host.github.io/honourindia-api/images/cv-raman.jpg')
+    }
+  })
+
+  it('resolves correctly for a root deploy', () => {
+    for (const api of ['http://localhost:3000/api/v1/', 'http://localhost:3000/api/v1']) {
+      const url = new URL('../../images/cv-raman.jpg', imagesBase(api)).toString()
+      expect(url).toBe('http://localhost:3000/images/cv-raman.jpg')
+    }
+  })
+
+  it('drops query and hash from the API base', () => {
+    const url = new URL(
+      '../../images/cv-raman.jpg',
+      imagesBase('https://host.github.io/honourindia-api/api/v1/?k=abc#frag'),
+    ).toString()
+    expect(url).toBe('https://host.github.io/honourindia-api/images/cv-raman.jpg')
+  })
+
+  it('falls back to the raw base for an unparseable value', () => {
+    expect(imagesBase('not a url')).toBe('not a url')
   })
 })

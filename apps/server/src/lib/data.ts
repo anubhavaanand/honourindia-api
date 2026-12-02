@@ -202,7 +202,7 @@ export function toBillboard(f: FigureRecord): Billboard {
     stillUsed: f.stillUsed,
     quote: f.quote,
     image: f.image
-      ? { url: `/images/${f.image.file}`, credit: f.image.credit, license: f.image.license }
+      ? { url: `../../images/${f.image.file}`, credit: f.image.credit, license: f.image.license }
       : null,
     link: wikiLink(f.wiki),
     attribution: f.attribution ?? {
@@ -221,7 +221,7 @@ export function toSummary(f: FigureRecord): FigureSummary {
     field: f.field,
     tagline: f.tagline,
     era: f.era,
-    image: f.image ? { url: `/images/${f.image.file}` } : null,
+    image: f.image ? { url: `../../images/${f.image.file}` } : null,
     link: wikiLink(f.wiki),
   }
 }

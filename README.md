@@ -5,11 +5,12 @@
 Websites reserve corners of every page for advertisements. Honour India turns
 that corner into a rotating billboard honouring Indian scientists, doctors,
 engineers and mathematicians — the discoverers and quiet geniuses who are
-rarely celebrated. One line of code on any site, free forever, no tracking.
+rarely celebrated. One line of code on any site, free for noncommercial use,
+no tracking.
 
 ```
 <div data-honourindia></div>
-<script src="https://your-host/embed.js" integrity="sha384-EVcappaRO+6cs/fj/SpUHvBcRwZosZP9ALTkXX/BqRjgEg2hOOP7TFRcovMwwP1B" crossorigin="anonymous" async></script>
+<script src="https://your-host/embed.js" integrity="sha384-RvMef51KdT/f0C3kXiCVQtUz/i8uCy/sMgJHzFFnEYuRgltHukOPrOBmX5reABFq" crossorigin="anonymous" async></script>
 ```
 
 That's the whole integration. A tasteful billboard fades in, rotates through
@@ -94,7 +95,7 @@ The widget is dependency-free and mounts into a shadow root, so it works on any 
 <div data-honourindia data-size="poster" data-theme="dark" data-interval="8"></div>
 <script
   src="https://your-host/embed.js"
-  integrity="sha384-EVcappaRO+6cs/fj/SpUHvBcRwZosZP9ALTkXX/BqRjgEg2hOOP7TFRcovMwwP1B"
+  integrity="sha384-RvMef51KdT/f0C3kXiCVQtUz/i8uCy/sMgJHzFFnEYuRgltHukOPrOBmX5reABFq"
   crossorigin="anonymous"
   async
 ></script>
@@ -139,7 +140,7 @@ Add a **Custom HTML** block to your page or widget area:
 <div data-honourindia data-size="leaderboard"></div>
 <script
   src="https://your-host/embed.js"
-  integrity="sha384-EVcappaRO+6cs/fj/SpUHvBcRwZosZP9ALTkXX/BqRjgEg2hOOP7TFRcovMwwP1B"
+  integrity="sha384-RvMef51KdT/f0C3kXiCVQtUz/i8uCy/sMgJHzFFnEYuRgltHukOPrOBmX5reABFq"
   crossorigin="anonymous"
   async
 ></script>
@@ -318,10 +319,12 @@ Example billboard:
 ## Data & licensing policy
 
 - Facts about people are not copyrightable; the catalogue lives in
-  `data/figures.json` and anyone may extend it via pull request. Code is MIT
-  licensed; catalogue text contributions are MIT licensed, while direct
-  quotations retain their source license (for example CC BY-SA 4.0 for
-  Wikipedia text). Portraits keep their per-image license.
+  `data/figures.json` and anyone may extend it via pull request. Code is
+  licensed under the PolyForm Noncommercial License 1.0.0 (noncommercial use
+  only — commercial use requires a separate license from the copyright
+  holder); catalogue text contributions are licensed under the same terms,
+  while direct quotations retain their source license (for example CC BY-SA
+  4.0 for Wikipedia text). Portraits keep their per-image license.
 - **Only freely-licensed portraits are served.** The seed script records each
   image's author and license from Wikimedia metadata, and four figures whose
   only available images were _fair-use_ (Asima Chatterjee, G. N. Ramachandran,
@@ -396,3 +399,17 @@ with no server at all.
   (National Science Day, Engineers' Day).
 - An `<iframe>` embed variant for platforms that strip scripts.
 - Optional privacy-friendly hit counter (no cookies, aggregate only).
+
+## License
+
+Copyright (c) 2026 Anubhav Anand. The code in this repository is licensed
+under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/)
+— you may use, modify and distribute it for any noncommercial purpose.
+Commercial use requires a separate license from the copyright holder.
+
+The catalogue facts are not copyrightable; catalogue text contributions are
+licensed under the same terms. Portraits keep their per-image license, and
+the widget shows `credit · license` on every billboard — please preserve
+that attribution.
+
+See [LICENSE](LICENSE) for the full terms.

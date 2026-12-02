@@ -1,4 +1,5 @@
 /* Honour India — demo site glue: origin placeholders, snippet playground, figures grid. */
+/*! Required Notice: Copyright (c) 2026 Anubhav Anand. Licensed under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use requires a separate license from the copyright holder. */
 ;(function () {
   'use strict'
 
@@ -7,7 +8,7 @@
   var PAGE_DIR = new URL('.', location.href)
   var EMBED_ORIGIN = PAGE_DIR.toString().replace(/\/$/, '')
   var API_BASE = new URL('api/v1/', PAGE_DIR)
-  var EMBED_SRI = 'sha384-EVcappaRO+6cs/fj/SpUHvBcRwZosZP9ALTkXX/BqRjgEg2hOOP7TFRcovMwwP1B'
+  var EMBED_SRI = 'sha384-RvMef51KdT/f0C3kXiCVQtUz/i8uCy/sMgJHzFFnEYuRgltHukOPrOBmX5reABFq'
 
   // Fill origin placeholders in the static HTML.
   document.querySelectorAll('.ph-origin').forEach(function (el) {

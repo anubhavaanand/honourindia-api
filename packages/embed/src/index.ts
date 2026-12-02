@@ -3,7 +3,7 @@
  *
  * Usage (one line on any page):
  *   <div data-honourindia></div>
- *   <script src="https://your-host/embed.js" integrity="sha384-EVcappaRO+6cs/fj/SpUHvBcRwZosZP9ALTkXX/BqRjgEg2hOOP7TFRcovMwwP1B" crossorigin="anonymous" async></script>
+ *   <script src="https://your-host/embed.js" integrity="sha384-RvMef51KdT/f0C3kXiCVQtUz/i8uCy/sMgJHzFFnEYuRgltHukOPrOBmX5reABFq" crossorigin="anonymous" async></script>
  *
  * Options (attributes on the container, or passed to HonourIndia.mount):
  *   data-api       — API base, defaults to <origin of embed.js>/api/v1
@@ -15,6 +15,7 @@
  * fetches a batch of billboards once, rotates them client-side, pauses when
  * the tab is hidden, and respects prefers-reduced-motion.
  */
+/*! Required Notice: Copyright (c) 2026 Anubhav Anand. Licensed under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use requires a separate license from the copyright holder. */
 
 type Theme = 'dark' | 'light'
 type Size = 'rectangle' | 'leaderboard' | 'poster'

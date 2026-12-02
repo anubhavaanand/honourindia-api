@@ -1,3 +1,4 @@
+/*! Required Notice: Copyright (c) 2026 Anubhav Anand. Licensed under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use requires a separate license from the copyright holder. */
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { existsSync, readFileSync, statSync, watch, type FSWatcher } from 'node:fs'
 import path from 'node:path'

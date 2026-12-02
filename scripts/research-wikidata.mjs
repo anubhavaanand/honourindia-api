@@ -9,6 +9,7 @@
  * Usage: node scripts/research-wikidata.mjs   (or npm run research:wikidata)
  * Requires: network access to https://query.wikidata.org/sparql
  */
+/*! Required Notice: Copyright (c) 2026 Anubhav Anand. Licensed under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use requires a separate license from the copyright holder. */
 
 import { createWriteStream } from 'node:fs'
 import { fileURLToPath } from 'node:url'

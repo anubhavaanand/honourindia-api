@@ -18,6 +18,7 @@
  *   node scripts/fetch-images.mjs --concurrency 6 --delay 100
  *   node scripts/fetch-images.mjs --slug cv-raman --limit 10
  */
+/*! Required Notice: Copyright (c) 2026 Anubhav Anand. Licensed under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use requires a separate license from the copyright holder. */
 
 import { mkdir, readFile, writeFile, access, unlink } from 'node:fs/promises'
 import path from 'node:path'

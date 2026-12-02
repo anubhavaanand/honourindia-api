@@ -14,15 +14,18 @@ import {
 
 describe('data.ts', () => {
   describe('figures', () => {
-    it('is non-empty (catalogue scaled to 100+ figures)', () => {
-      expect(figures.length).toBeGreaterThanOrEqual(100)
+    it('publishes only figures with a seeded portrait', () => {
+      // figures.json keeps the full dataset; entries without a licensed
+      // portrait are held back until npm run seed:images provides one.
       expect(figures.length).toBeGreaterThan(0)
+      expect(figures.every((f) => f.image !== null)).toBe(true)
+      expect(figures.some((f) => f.image !== null)).toBe(true)
     })
 
     it('data changelog exists and tracks dataVersion (issue #64)', async () => {
-      expect(figuresVersion).toBe('1.2.0')
+      expect(figuresVersion).toBe('1.3.0')
       const changelog = await readFile(path.join(ROOT, 'data/CHANGELOG.md'), 'utf8')
-      expect(changelog).toContain('## [1.2.0]')
+      expect(changelog).toContain('## [1.3.0]')
       expect(changelog).toContain('figures.json')
     })
 
@@ -115,11 +118,13 @@ describe('data.ts', () => {
       expect(toBillboard(f).years).toBe('b. 1963')
     })
 
-    it('image is null when no image meta exists', () => {
-      const noImage = figures.find((f) => f.image === null)
-      expect(noImage).toBeDefined()
-      expect(toBillboard(noImage!).image).toBeNull()
-      expect(toSummary(noImage!).image).toBeNull()
+    it('carries the seeded portrait through to the billboard', () => {
+      // Every published figure has one; loadFigures filters the rest out, so
+      // the null branch is unreachable for published records.
+      const withImage = figures.find((f) => f.image !== null)
+      expect(withImage).toBeDefined()
+      expect(toBillboard(withImage!).image).toMatchObject({ url: expect.any(String) })
+      expect(toSummary(withImage!).image).toMatchObject({ url: expect.any(String) })
     })
   })
 

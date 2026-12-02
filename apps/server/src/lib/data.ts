@@ -165,13 +165,20 @@ function loadFigures(): FigureRecord[] {
   raw.figures.forEach(validateFigure)
 
   const images = loadImages()
-  return raw.figures.map((f) => {
-    const img = images[f.slug]
-    return {
-      ...f,
-      image: img ? { file: img.file, credit: img.credit, license: img.license } : null,
-    }
-  })
+  return (
+    raw.figures
+      .map((f) => {
+        const img = images[f.slug]
+        return {
+          ...f,
+          image: img ? { file: img.file, credit: img.credit, license: img.license } : null,
+        }
+      })
+      // Only figures with a licensed portrait are published. The full catalogue
+      // stays in figures.json as the working dataset; entries without an image
+      // are held back until a portrait is seeded (npm run seed:images).
+      .filter((f) => f.image !== null)
+  )
 }
 
 function loadImages(): Record<string, ImageMeta> {

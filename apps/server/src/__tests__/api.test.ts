@@ -55,7 +55,7 @@ describe('GET /openapi', () => {
     expect(res.status).toBe(200)
     const body = (await res.json()) as any
     expect(body.name).toBe('Honour India')
-    expect(body.dataVersion).toBe('1.2.0')
+    expect(body.dataVersion).toBe('1.3.0')
     expect(body.figures).toBeGreaterThan(0)
   })
 })

@@ -14,6 +14,7 @@
  *   node scripts/clean-orphan-images.mjs        # dry-run report
  *   node scripts/clean-orphan-images.mjs --delete  # remove orphans
  */
+/*! Required Notice: Copyright (c) 2026 Anubhav Anand. Licensed under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use requires a separate license from the copyright holder. */
 import { readFile, writeFile, readdir, unlink } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import path from 'node:path'

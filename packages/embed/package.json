@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "The Honour India billboard widget — one script tag, rotating billboards honouring Indian scientists.",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "main": "dist/embed.js",
   "scripts": {

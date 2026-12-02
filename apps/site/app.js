@@ -7,7 +7,7 @@
   var PAGE_DIR = new URL('.', location.href)
   var EMBED_ORIGIN = PAGE_DIR.toString().replace(/\/$/, '')
   var API_BASE = new URL('api/v1/', PAGE_DIR)
-  var EMBED_SRI = 'sha384-EVcappaRO+6cs/fj/SpUHvBcRwZosZP9ALTkXX/BqRjgEg2hOOP7TFRcovMwwP1B'
+  var EMBED_SRI = 'sha384-L1sfL8alU3XyHFA/3ZWOycGUnvR0ZZ1nPr+YY3OcgaAfPNBkOvcNirglownBgizr'
 
   // Fill origin placeholders in the static HTML.
   document.querySelectorAll('.ph-origin').forEach(function (el) {

@@ -32,6 +32,16 @@ const years = (f) =>
   f.died !== null && f.died !== undefined ? `${f.born}–${f.died}` : `b. ${f.born}`
 const wikiLink = (w) => `https://en.wikipedia.org/wiki/${encodeURIComponent(w.replace(/ /g, '_'))}`
 
+// Escape text so it's safe inside a <script type="application/json"> block and
+// inside HTML attribute/element content. JSON.stringify already quotes strings
+// and escapes <, >, &, but this also defangs a literal </script> just in case.
+const escapeHtml = (s) =>
+  String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/<\/script>/gi, '&lt;/script&gt;')
+
 const billboards = figures.map((f) => ({
   slug: f.slug,
   name: f.name,
@@ -87,5 +97,127 @@ await writeFile(
     note: 'Served as pre-generated JSON; see the Node server edition for per-request randomness and detail endpoints.',
   }),
 )
+
+// One static detail page per figure with the full record embedded as JSON.
+// GitHub Pages serves files, not server routes, so /figures/:slug becomes
+// /figures/:slug.html — a plain HTML file the browser fetches directly.
+// Pre-generating keeps the page fast (no API round trip) and works on a host
+// that serves only static files.
+for (const f of figures) {
+  const dataJson = JSON.stringify({
+    slug: f.slug,
+    name: f.name,
+    born: f.born,
+    died: f.died,
+    field: f.field,
+    tagline: f.tagline,
+    summary: f.summary,
+    quote: f.quote,
+    wiki: f.wiki,
+    era: f.era,
+    enduring: f.enduring,
+    stillUsed: f.stillUsed,
+    image: img(f.slug),
+    link: wikiLink(f.wiki),
+    attribution: f.attribution ?? {
+      source: 'Wikipedia',
+      url: wikiLink(f.wiki),
+      license: 'CC BY-SA 4.0',
+    },
+  })
+  const dataJsonSafe = dataJson.replace(/<\/script>/gi, '<\\/script>')
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${escapeHtml(f.name)} · सम्मान · Honour India</title>
+  <meta name="description" content="${escapeHtml(f.summary || f.tagline)} — Honour India billboard" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script id="figureData" type="application/json">${dataJsonSafe}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="wordmark" href="../../">सम्मान · Honour&nbsp;India</a>
+      <nav>
+        <a href="../../#embed">Embed</a>
+        <a href="../../#api">API</a>
+        <a href="../../#figures">The figures</a>
+        <a href="../../#mission">Why</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap section">
+      <div id="figureLoading" class="figure-loading" role="status">Loading figure…</div>
+      <article class="figure-detail" hidden>
+        <div class="figure-media">
+          <img id="figurePortrait" class="figure-portrait" alt="" />
+          <div id="figureMonogram" class="figure-monogram">${escapeHtml(
+            initialsFromName(f.name),
+          )}</div>
+        </div>
+        <div class="figure-copy">
+          <h1 id="figureName" class="figure-name">${escapeHtml(f.name)}</h1>
+          <div class="figure-meta">
+            <span id="figureYears" class="figure-years"></span>
+            <span id="figureField" class="figure-field"></span>
+            <span id="figureEra" class="figure-era-badge"></span>
+          </div>
+          <p id="figureTagline" class="figure-tagline"></p>
+          <div id="figureSummary" class="figure-summary"></div>
+          <blockquote id="figureQuote" class="figure-quote"></blockquote>
+          <p id="figureStillUsed" class="figure-still-used"></p>
+          <div class="figure-actions">
+            <a id="figureWiki" class="btn primary" href="${escapeHtml(
+              f.link || wikiLink(f.wiki),
+            )}" target="_blank" rel="noopener noreferrer">Read on Wikipedia</a>
+            <p id="figureCredit" class="figure-credit"></p>
+          </div>
+          <a id="backLink" href="../../#figures" class="back-link">&#8592; Back to the figures</a>
+        </div>
+      </article>
+      <div id="figureNotFound" class="figure-not-found" hidden>Figure not found</div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <p>सम्मान · Honour India — a billboard network for the minds that built India.</p>
+      <p class="fineprint">
+        Portraits from Wikipedia/Wikimedia Commons under their respective free licenses;
+        credit shown on every billboard. Code MIT. Facts belong to everyone.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../figure.js" defer></script>
+</body>
+</html>
+`
+  await mkdir(path.join(OUT, 'figures'), { recursive: true })
+  await writeFile(path.join(OUT, 'figures', `${f.slug}.html`), html)
+}
+
+function initialsFromName(name) {
+  return (
+    String(name || '')
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w.charAt(0))
+      .join('')
+      .toUpperCase() || '?'
+  )
+}
 
 console.log(`dist-pages built: ${figures.length} figures, site + embed.js + images + static API.`)

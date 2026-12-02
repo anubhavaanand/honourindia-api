@@ -17,7 +17,13 @@ if (!existsSync(path.join(OUT, 'index.html'))) {
   process.exit(1)
 }
 
-const remote = execSync('git remote get-url origin', { cwd: ROOT, encoding: 'utf8' }).trim()
+let remote = execSync('git remote get-url origin', { cwd: ROOT, encoding: 'utf8' }).trim()
+// Embed the GitHub token in the remote URL so the force-push to gh-pages is
+// authenticated. GitHub strips credentials from the URL after reading them.
+const token = process.env.GITHUB_TOKEN
+if (token && remote.startsWith('https://github.com/')) {
+  remote = remote.replace('https://github.com/', `https://x-access-token:${token}@github.com/`)
+}
 const sh = (cmd) => execSync(cmd, { cwd: OUT, stdio: 'inherit' })
 
 sh('git init -b gh-pages')
